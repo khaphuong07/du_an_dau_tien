@@ -4,79 +4,588 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website cá nhân của tôi</title>
+
+    <title>Khả Phương | Personal Portfolio</title>
+    <meta name="description" content="Website cá nhân của Khả Phương - Giới thiệu, kỹ năng và các dự án cá nhân.">
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
+        /* ===== 1. CÀI ĐẶT CHUNG ===== */
+
+        * {
             margin: 0;
-            background: #f4f6f9;
-            color: #333;
-            text-align: center;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
-        header {
-            background: #243b55;
-            color: white;
-            padding: 60px 20px;
+        :root {
+            --navy: #102a43;
+            --blue: #2563eb;
+            --light-blue: #eff6ff;
+            --white: #ffffff;
+            --text: #334155;
+            --muted: #64748b;
+            --background: #f8fafc;
         }
 
-        header h1 {
-            font-size: 36px;
-        }
-
-        section {
-            background: white;
-            max-width: 700px;
-            margin: 25px auto;
-            padding: 30px;
-            border-radius: 12px;
-        }
-
-        h2 {
-            color: #243b55;
-        }
-
-        footer {
-            padding: 20px;
-            color: #666;
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
         }
 
         a {
-            color: #2563eb;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 45px;
+        }
+
+        /* ===== 2. THANH MENU ===== */
+
+        nav {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .nav-content {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            color: var(--navy);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        /* ===== 3. TRANG CHỦ ===== */
+
+        .hero {
+            background: linear-gradient(135deg, #102a43, #1e4976);
+            color: var(--white);
+            padding: 110px 0;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 7px 16px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            color: #bfdbfe;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 58px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #93c5fd;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 18px;
+            max-width: 620px;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid white;
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        /* ===== 4. GIỚI THIỆU ===== */
+
+        .about-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(15,23,42,0.05);
+            text-align: center;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: bold;
+            margin: 0 auto 25px;
+            border: 5px solid var(--light-blue);
+        }
+
+        .about-card p {
+            max-width: 700px;
+            margin: auto;
+            color: var(--muted);
+        }
+
+        /* ===== 5. KỸ NĂNG ===== */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(15,23,42,0.08);
+        }
+
+        .skill-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .skill-card h3 {
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* ===== 6. DỰ ÁN ===== */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(15,23,42,0.08);
+        }
+
+        .project-number {
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .project-card h3 {
+            color: var(--navy);
+            font-size: 21px;
+            margin: 12px 0;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: var(--light-blue);
+            color: var(--blue);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 18px;
+        }
+
+        /* ===== 7. LIÊN HỆ ===== */
+
+        .contact-box {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 55px 25px;
+            border-radius: 18px;
+        }
+
+        .contact-box h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .contact-box p {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        /* ===== 8. CHÂN TRANG ===== */
+
+        footer {
+            background: #0b1f33;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 14px;
+        }
+
+        /* ===== 9. HIỂN THỊ TRÊN ĐIỆN THOẠI ===== */
+
+        @media (max-width: 700px) {
+            .nav-content {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 75px 0;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .btn-outline {
+                margin: 12px 0 0;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+            .about-card {
+                padding: 30px 20px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Xin chào! Tôi là Khả Phương</h1>
-        <p>Chào mừng bạn đến với website cá nhân của tôi.</p>
+    <!-- MENU -->
+    <nav>
+        <div class="container nav-content">
+
+            <a href="#home" class="logo">KP<span>.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Trang chủ</a></li>
+                <li><a href="#about">Giới thiệu</a></li>
+                <li><a href="#skills">Kỹ năng</a></li>
+                <li><a href="#projects">Dự án</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+
+        </div>
+    </nav>
+
+    <!-- TRANG CHỦ -->
+    <header class="hero" id="home">
+        <div class="container hero-content">
+
+            <span class="hero-label">
+                PERSONAL PORTFOLIO
+            </span>
+
+            <h1>
+                Xin chào!<br>
+                Tôi là <span>Khả Phương</span>
+            </h1>
+
+            <p>
+                Chào mừng bạn đến với không gian cá nhân của tôi.
+                Tôi yêu thích công nghệ, khám phá những điều mới
+                và không ngừng học hỏi để phát triển bản thân.
+            </p>
+
+            <a href="#about" class="btn">
+                Khám phá thêm
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Liên hệ với tôi
+            </a>
+
+        </div>
     </header>
 
-    <section>
-        <h2>Giới thiệu bản thân</h2>
-        <p>Tôi đang học cách xây dựng website và khám phá công nghệ.</p>
-    </section>
+    <main>
 
-    <section>
-        <h2>Sở thích</h2>
-        <p>Công nghệ - Du lịch - Học hỏi những điều mới.</p>
-    </section>
+        <!-- GIỚI THIỆU -->
+        <section class="section" id="about">
+            <div class="container">
 
-    <section>
-        <h2>Mục tiêu của tôi</h2>
-        <p>Xây dựng những dự án thú vị và phát triển kỹ năng mỗi ngày.</p>
-    </section>
+                <h2 class="section-title">
+                    Giới thiệu bản thân
+                </h2>
 
-    <section>
-        <h2>Liên hệ</h2>
-        <p>Email: your-email@example.com</p>
-    </section>
+                <p class="section-description">
+                    Một chút thông tin về tôi
+                </p>
 
+                <div class="about-card">
+
+                    <div class="avatar">KP</div>
+
+                    <h2>Xin chào, tôi là Khả Phương!</h2>
+
+                    <p>
+                        Tôi đang trên hành trình khám phá công nghệ
+                        và phát triển các kỹ năng của bản thân.
+                        Tôi yêu thích việc học hỏi, sáng tạo và
+                        thử sức với những dự án mới.
+                        Website này là nơi lưu giữ hành trình
+                        học tập và những thành quả của tôi.
+                    </p>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- KỸ NĂNG -->
+        <section class="section" id="skills"
+                 style="background: #eff6ff;">
+
+            <div class="container">
+
+                <h2 class="section-title">
+                    Kỹ năng của tôi
+                </h2>
+
+                <p class="section-description">
+                    Những lĩnh vực tôi đang học hỏi và phát triển
+                </p>
+
+                <div class="skills-grid">
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🌐</div>
+                        <h3>HTML</h3>
+                        <p>
+                            Tìm hiểu cấu trúc và xây dựng
+                            nội dung website.
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🎨</div>
+                        <h3>CSS</h3>
+                        <p>
+                            Học cách thiết kế giao diện,
+                            màu sắc và bố cục.
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">💻</div>
+                        <h3>GitHub</h3>
+                        <p>
+                            Quản lý dự án và lưu trữ
+                            mã nguồn trực tuyến.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- DỰ ÁN -->
+        <section class="section" id="projects">
+
+            <div class="container">
+
+                <h2 class="section-title">
+                    Dự án của tôi
+                </h2>
+
+                <p class="section-description">
+                    Những dự án và sản phẩm cá nhân
+                </p>
+
+                <div class="projects-grid">
+
+                    <div class="project-card">
+                        <span class="project-number">
+                            PROJECT 01
+                        </span>
+
+                        <h3>Website cá nhân</h3>
+
+                        <p>
+                            Dự án xây dựng website giới thiệu
+                            bản thân bằng HTML và CSS,
+                            được xuất bản trên GitHub Pages.
+                        </p>
+
+                        <span class="project-tag">
+                            HTML / CSS / GitHub
+                        </span>
+                    </div>
+
+                    <div class="project-card">
+                        <span class="project-number">
+                            PROJECT 02
+                        </span>
+
+                        <h3>Dự án tiếp theo</h3>
+
+                        <p>
+                            Đây là không gian để giới thiệu
+                            những sản phẩm và dự án mới
+                            trong hành trình học tập của tôi.
+                        </p>
+
+                        <span class="project-tag">
+                            Coming Soon
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- LIÊN HỆ -->
+        <section class="section" id="contact">
+            <div class="container">
+
+                <div class="contact-box">
+
+                    <h2>Kết nối với tôi</h2>
+
+                    <p>
+                        Cảm ơn bạn đã ghé thăm website cá nhân.
+                        Hãy liên hệ nếu bạn muốn trao đổi và kết nối!
+                    </p>
+
+                    <a href="https://github.com/khaphuong07"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn">
+                        Xem GitHub của tôi
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CHÂN TRANG -->
     <footer>
-        © 2026 - Website cá nhân của tôi
+        <p>
+            © 2026 Khả Phương. All rights reserved.
+        </p>
+        <p>
+            Designed with passion and creativity.
+        </p>
     </footer>
 
 </body>
